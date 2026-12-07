@@ -1,0 +1,73 @@
+/* Pop-up upgrade (12/4/2026). One look for every pop-up: forms, imports, questions, the MO box, Columns menu
+   and side panels. Plain 1CG red/white/black. To undo just this, remove its import line in main.tsx. */
+
+/* Backdrop: dims the page enough that the pop-up is clearly in front */
+html body .overlay{background:rgba(23,23,23,.48);backdrop-filter:none;padding:10vh 16px 16px;animation:pu-fade .14s ease-out}
+
+/* The box */
+html body .overlay>.modal,
+html body .overlay>form.modal{display:flex;flex-direction:column;max-height:calc(100vh - 10vh - 32px);overflow:hidden;border:1px solid #d9d9d5;border-radius:10px;background:#fff;box-shadow:0 24px 64px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.06);animation:pu-rise .18s cubic-bezier(.2,.8,.2,1)}
+html body .overlay>.modal.pr-modal{width:min(640px,calc(100vw - 32px))}
+
+/* Header: title only (the red all-caps label repeated it), roomy close button */
+html body .overlay .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:16px 16px 14px 20px;border-bottom:1px solid #ececea}
+html body .overlay .modal-head>div>span:first-child{display:none}
+html body .overlay .modal-head h2{margin:0;font-size:18px;font-weight:650;letter-spacing:-.01em;color:#171717}
+html body .overlay .modal-head>button{display:grid;place-items:center;width:32px;height:32px;min-width:32px;padding:0;border:0;border-radius:6px;background:transparent;color:#3d3d3a;font-size:20px;line-height:1;cursor:pointer}
+html body .overlay .modal-head>button:hover{background:#f0f0ee;color:#171717}
+
+/* Body: same side padding everywhere; scrolls on its own so the header and buttons stay put */
+html body .overlay .modal>.form,
+html body .overlay .modal>.px-form,
+html body .overlay .modal>.pr-form{flex:1 1 auto;min-height:0;overflow:auto;padding:16px 20px 20px}
+html body .overlay .modal>p,
+html body .overlay .modal>.pr-modal-desc,
+html body .overlay .modal>.import-instructions{margin:0;padding:14px 20px 0;color:#4a4a47;font-size:13.5px;line-height:1.5}
+html body .overlay .modal>.import-file{padding:14px 20px}
+html body .overlay .modal>.import-error,
+html body .overlay .modal>.import-summary,
+html body .overlay .modal>.import-errors{margin-left:20px;margin-right:20px}
+html body .overlay .modal .form>p{margin:0 0 12px;color:#4a4a47;line-height:1.5}
+
+/* Fields */
+html body .overlay .modal .form label>span{font-size:12px;font-weight:600;color:#3d3d3a}
+html body .overlay .modal .form :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-height:36px;border:1px solid #d5d5d0;border-radius:6px;background:#fff;font-size:14px;transition:border-color .12s}
+html body .overlay .modal .form :is(input,select,textarea):hover{border-color:#b9b9b4}
+html body .overlay .modal .form :is(input,select,textarea):focus{border-color:#171717;outline:2px solid #171717;outline-offset:-1px;box-shadow:none}
+html body .overlay .modal .form small[role=alert]{color:#a1161d}
+
+/* Buttons row: always at the bottom, main button on the right, a quiet keyboard hint on the left */
+html body .overlay .modal>.modal-actions,
+html body .overlay .modal>form>.modal-actions{flex:none;display:flex;align-items:center;gap:8px;margin:0;padding:12px 16px 12px 20px;border-top:1px solid #ececea;border-radius:0 0 10px 10px;background:#fafaf9}
+html body .overlay .modal>.modal-actions::before{content:"Esc to close";margin-right:auto;color:#63635f;font-size:12px}
+html body .overlay .modal>.modal-actions .button{min-height:36px;padding:0 16px;font-size:13.5px}
+
+/* Find anything (Ctrl+K) and settings get the same entrance */
+html body .overlay>.palette,html body .overlay>.pz-settings{animation:pu-rise .18s cubic-bezier(.2,.8,.2,1)}
+
+/* Data import box and the MO box */
+html body .overlay>.modal.dio{border-radius:10px}
+html body .mo-modal>div,html body .mo-overlay>div{border-radius:10px;box-shadow:0 24px 64px rgba(0,0,0,.22);animation:pu-rise .18s cubic-bezier(.2,.8,.2,1)}
+html body .mo-overlay{background:rgba(23,23,23,.48);animation:pu-fade .14s ease-out}
+
+/* Columns / table menu */
+html body .te-menu{border:1px solid #d9d9d5;border-radius:8px;box-shadow:0 12px 32px rgba(0,0,0,.16);animation:pu-drop .12s ease-out}
+
+/* Side panels slide in, and their close button is easy to hit */
+html body .task-panel{animation:pu-slide .18s cubic-bezier(.2,.8,.2,1)}
+html body .task-panel>header button{display:grid;place-items:center;width:32px;height:32px;border-radius:6px;cursor:pointer}
+html body .task-panel>header button:hover{background:#f0f0ee}
+
+@keyframes pu-fade{from{opacity:0}}
+@keyframes pu-rise{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes pu-drop{from{opacity:0;transform:translateY(-4px)}}
+@keyframes pu-slide{from{opacity:0;transform:translateX(12px)}}
+@media (prefers-reduced-motion:reduce){
+  html body :is(.overlay,.overlay>.modal,.overlay>form.modal,.overlay>.palette,.overlay>.pz-settings,.mo-overlay,.mo-overlay>div,.mo-modal>div,.te-menu,.task-panel){animation:pu-fade .12s linear}
+}
+
+/* Phones: the pop-up fills the screen width and sits a little higher */
+@media (max-width:600px){
+  html body .overlay{padding:16px 8px 8px}
+  html body .overlay>.modal,html body .overlay>form.modal{max-height:calc(100vh - 24px)}
+}

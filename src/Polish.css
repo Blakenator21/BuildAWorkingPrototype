@@ -1,0 +1,49 @@
+/* Portal-wide polish (Cam 12/1: "make it look cool and give it life").
+   Quick (under 300 ms), purposeful motion and clear feedback on everything you can click.
+   1CG red / white / black only. All of it turns off with "reduce motion". */
+
+/* Everything clickable answers the mouse */
+button,a,.recent-card,.operation-grid button,select{transition:background-color .15s ease,border-color .15s ease,color .15s ease,box-shadow .18s ease,transform .12s ease}
+button:not(:disabled):active,.recent-card:active{transform:scale(.97)}
+.button:not(:disabled):hover{box-shadow:0 2px 8px #0000001f}
+
+/* Rows */
+tbody tr{transition:background-color .12s ease}
+tbody tr:hover>td{background:var(--g50)}
+tbody tr.selected-row>td,tbody tr.selected>td{background:#fdf3f3}
+tbody tr.selected-row>td:first-child,tbody tr.selected>td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+
+/* Cards lift a little */
+.recent-card,.operation-grid>button,.pe-photos button,.hc-tile,.floor-card,.directory-grid>button{transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.recent-card:hover,.operation-grid>button:hover,.pe-photos button:hover,.floor-card:hover,.directory-grid>button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0000000f}
+
+/* Side panels slide in, dialogs pop, overlays fade */
+.task-panel,.px-aside,.contact-detail,.inventory-record-detail,.frame-panel,.drawing-preview,.team-details{animation:pl-slide .22s cubic-bezier(.2,.8,.2,1)}
+.modal{animation:pl-pop .18s cubic-bezier(.2,.8,.2,1)}
+.overlay{animation:pl-fade .15s ease-out}
+.toast{animation:pl-up .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes pl-slide{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+@keyframes pl-pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes pl-fade{from{opacity:0}to{opacity:1}}
+@keyframes pl-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Things that are happening right now breathe */
+.status.active .status-dot,.status.pe-green .status-dot{animation:pl-breathe 2.2s ease-in-out infinite}
+@keyframes pl-breathe{0%,100%{box-shadow:0 0 0 0 currentColor}50%{box-shadow:0 0 0 3px transparent}}
+
+/* Progress bars fill when they appear */
+.pr-bar i,.pr-meter i,.mini-progress i,.progress-cell i{animation:pl-fill .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes pl-fill{from{width:0}}
+
+/* Tabs underline slides */
+.subnav button{transition:color .15s ease}
+.subnav2 button.active{animation:pl-pop .18s ease-out}
+
+/* Clear keyboard focus, so everything can be reached without a mouse */
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .recent-card:hover,.operation-grid>button:hover,.pe-photos button:hover,.floor-card:hover,.directory-grid>button:hover{transform:none}
+}

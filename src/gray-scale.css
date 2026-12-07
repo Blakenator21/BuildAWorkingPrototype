@@ -1,0 +1,3 @@
+/* Shared gray scale (audit 12/4/2026). Near-duplicate grays across the CSS now point here (var(--g0) to var(--g1000)).
+   Loaded first in main.tsx. Do not remove on its own: the other CSS files use these names. */
+:root{--g0:#ffffff;--g50:#fafaf9;--g100:#f5f5f3;--g150:#efefec;--g200:#e3e3df;--g300:#d5d5d0;--g400:#bdbdb9;--g500:#9a9a96;--g600:#767672;--g700:#63635f;--g750:#4a4a47;--g800:#3d3d3a;--g850:#2a2a28;--g900:#232323;--g950:#171717;--g1000:#000000}

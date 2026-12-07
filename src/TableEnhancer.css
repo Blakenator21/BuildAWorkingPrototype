@@ -1,0 +1,21 @@
+/* Columns button on every table panel, its menu, and the live-update cell flash. */
+.te-btn{position:absolute;top:8px;right:10px;z-index:3;height:24px;padding:0 9px;border:1px solid var(--line,var(--g200));border-radius:12px;background:var(--g0);color:var(--g750);font-size:12px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s}
+.te-btn.te-export{right:84px}
+/* The buttons get their own strip above the table, so they never sit on a column header. */
+.table-panel:not(:has(>.table-title)):has(>.te-btn),.pr-table:has(>.te-btn){padding-top:40px}
+.te-btn:hover{border-color:var(--g500);color:var(--g900)}
+.table-panel:has(>.table-title)>.te-btn{top:12px}
+.te-overlay{position:fixed;inset:0;z-index:150}
+.te-menu{position:fixed;display:grid;gap:2px;width:220px;max-height:60vh;overflow:auto;padding:12px;border:1px solid var(--line,var(--g200));border-radius:7px;background:var(--g0);box-shadow:0 14px 40px #00000026;font-size:12px;animation:te-in .12s ease-out}
+.te-menu>strong{font-size:12.5px}
+.te-menu>small{margin-bottom:6px;color:var(--g700);font-size:12px}
+.te-menu label{display:flex;align-items:center;gap:8px;padding:4px 2px;border-radius:4px;cursor:pointer}
+.te-menu label:hover{background:var(--g100)}
+.te-menu input{accent-color:var(--red,#c8252c)}
+.te-foot{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px solid var(--line,var(--g200))}
+.te-foot button{padding:4px 8px;border:0;border-radius:4px;background:none;color:#555;font-size:12px;font-weight:600;cursor:pointer}
+.te-foot button:hover{background:var(--g150);color:var(--g900)}
+@keyframes te-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+td.te-flash{animation:te-flash 1s ease-out}
+@keyframes te-flash{0%{background:#c8252c26}100%{background:transparent}}
+@media (prefers-reduced-motion:reduce){td.te-flash,.te-menu{animation:none}}

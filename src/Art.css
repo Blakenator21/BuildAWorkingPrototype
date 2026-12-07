@@ -1,0 +1,23 @@
+/* Colors and motion for the 1CG line art (same values as the original portal's globals.css). */
+.art{display:block;width:100%;
+  --art-fg:oklch(0.19 0.003 60);
+  --art-red:var(--red,oklch(0.53 0.2 27));
+  --art-card:var(--g0);
+  --art-surface:oklch(0.95 0.003 70);
+  --art-border-strong:oklch(0.8 0.005 70);
+  --art-muted:oklch(0.43 0.005 60)}
+@keyframes art-sweep{0%{transform:translateX(0)}55%,100%{transform:translateX(380px)}}
+@keyframes art-sweep-wide{0%{transform:translateX(0)}65%,100%{transform:translateX(2000px)}}
+@keyframes art-jib{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes art-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes art-fade-in{from{opacity:0}to{opacity:1}}
+.art .art-sweep{animation:art-sweep 7s ease-in-out infinite}
+.art .art-sweep-wide{animation:art-sweep-wide 12s ease-in-out infinite}
+.art .art-jib{animation:art-jib 9s ease-in-out infinite;transform-box:view-box}
+.art .art-draw{stroke-dasharray:1;stroke-dashoffset:1;animation:art-draw 1.8s ease-out forwards}
+.art .art-fadein{opacity:0;animation:art-fade-in .9s ease-out forwards}
+@media (prefers-reduced-motion:reduce){
+  .art .art-sweep,.art .art-sweep-wide,.art .art-jib{animation:none}
+  .art .art-draw{stroke-dasharray:none;animation:none}
+  .art .art-fadein{opacity:1;animation:none}
+}

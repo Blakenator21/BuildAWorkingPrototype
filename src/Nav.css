@@ -1,0 +1,13 @@
+/* Second row of tabs inside a menu group. Light, sits under the black subnav. */
+.subnav2{position:sticky;top:90px;z-index:30;margin-left:var(--rail,210px);display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:7px 24px;border-bottom:1px solid var(--line);background:var(--g0)}
+.subnav2-purpose{margin-right:12px;color:var(--g700);font-size:12px}
+.subnav2 button{height:28px;padding:0 11px;border:1px solid transparent;border-radius:14px;background:none;color:var(--g750);font-size:12.5px;cursor:pointer;transition:background .15s,color .15s}
+.subnav2 button:hover{background:var(--g100);color:var(--g900)}
+.subnav2 button.active{border-color:var(--g900);background:var(--g900);color:var(--g0);font-weight:600}
+/* "More": the group's other pages, one click away */
+.nav-more{position:relative;display:inline-flex}
+.nav-more>button span{margin-left:2px;font-size:12px}
+.nav-more-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:60;display:grid;min-width:190px;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--g0);box-shadow:0 8px 24px #0000001f}
+.subnav2 .nav-more-menu button{height:auto;padding:8px 10px;border:0;border-radius:4px;text-align:left;color:var(--g900)}
+.subnav2 .nav-more-menu button.active{background:var(--g150);color:var(--g900)}
+@media (max-width:900px){.subnav2{margin-left:0}.subnav2-purpose{display:none}}

@@ -1,0 +1,10 @@
+{
+  "description": "An interactive prototype that lets users explore key features and workflows, helping teams evaluate ideas and gather feedback.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

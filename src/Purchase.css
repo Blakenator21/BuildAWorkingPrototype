@@ -1,0 +1,197 @@
+/* Purchase, sequence sheet and count pages. Plain 1CG red/white/black, like the rest of the portal. */
+.po-check{width:34px}
+.po-check input{accent-color:var(--red)}
+.po-muted{color:var(--subtle)}
+.po-empty{padding:26px!important;text-align:center;color:var(--muted)}
+.po-link{border:0;background:none;padding:0 6px 0 0;color:var(--red);font:inherit;font-weight:600;cursor:pointer}
+.po-link:hover{text-decoration:underline}
+.po-bulk{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:8px 12px;border:1px solid var(--ink);border-radius:6px;background:var(--g0);animation:po-in .15s ease-out}
+.po-bulk strong{margin-right:6px}
+@keyframes po-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.po-group td{background:var(--surface);cursor:pointer}
+.po-group small{margin-left:8px;color:var(--muted)}
+.po-menu-cell{position:relative;width:44px}
+.po-row-menu{left:auto;right:0;top:32px;width:140px}
+.po-row-menu button{display:block;width:100%;padding:7px 9px;border:0;border-radius:4px;background:none;text-align:left;font:inherit;cursor:pointer}
+.po-row-menu button:hover{background:var(--surface)}
+.po-late{color:var(--red);font-weight:600}
+.po-done{color:#1f7a3a;font-weight:600}
+.po-part{color:#a15c00;font-weight:600}
+.po-toggle{display:flex;align-items:center;gap:6px;padding-bottom:8px;font-size:13px}
+
+/* Form fields: every value is directly editable. */
+.po-fields{margin-bottom:6px}
+.po-field{align-items:center}
+.po-field input,.po-field select,.po-field textarea{min-width:0;width:60%;padding:5px 7px;border:1px solid transparent;border-radius:4px;background:transparent;font:inherit;text-align:right}
+.po-field small{margin-left:8px;color:var(--muted);white-space:nowrap}
+.po-field input:hover:not(:disabled),.po-field select:hover:not(:disabled),.po-field textarea:hover:not(:disabled){border-color:var(--line-dark)}
+.po-field input:focus,.po-field select:focus,.po-field textarea:focus{border-color:var(--ink);outline:0;background:var(--g0)}
+.po-other .po-field{display:block}
+.po-other textarea{display:block;width:100%;min-height:90px;margin-top:6px;text-align:left;border-color:var(--line)}
+
+/* Line editor */
+.po-lines input,.po-lines select,.po-edit-table input,.seq-table input,.seq-table select,.cnt-table input{width:100%;min-width:60px;padding:5px 6px;border:1px solid transparent;border-radius:4px;background:transparent;font:inherit}
+.po-lines input:hover:not(:disabled),.po-lines select:hover:not(:disabled),.po-edit-table input:hover,.seq-table input:hover,.seq-table select:hover,.cnt-table input:hover{border-color:var(--line-dark)}
+.po-lines input:focus,.po-lines select:focus,.po-edit-table input:focus,.seq-table input:focus,.seq-table select:focus,.cnt-table input:focus{border-color:var(--ink);outline:0;background:var(--g0)}
+input.po-num{width:72px;min-width:56px;text-align:right}
+.po-handle{width:22px;color:var(--subtle);cursor:grab;user-select:none;letter-spacing:-2px}
+.po-dragging{opacity:.45}
+.po-line-actions{white-space:nowrap;width:60px;text-align:right}
+.po-line-actions button{width:26px;height:26px;border:0;border-radius:4px;background:none;color:var(--muted);cursor:pointer}
+.po-line-actions button:hover{background:var(--surface);color:var(--red)}
+tr:not(:hover) .po-line-actions button{opacity:.35}
+.po-add{display:flex;gap:16px;padding:10px 4px}
+.po-add button{display:inline-flex;align-items:center;gap:5px;border:0;background:none;padding:0;color:var(--red);font:inherit;font-weight:600;cursor:pointer}
+.po-paste{margin-top:6px;padding:14px;border:1px dashed var(--line-dark);border-radius:6px;background:var(--surface)}
+.po-paste p{margin:0 0 8px;color:var(--muted)}
+.po-paste textarea{width:100%;min-height:110px;padding:8px;border:1px solid var(--line-dark);border-radius:4px;font:13px ui-monospace,Consolas,monospace}
+.po-paste div{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:8px}
+.po-paste div span{margin-right:auto;color:var(--muted)}
+
+/* Sequence sheet */
+.seq-table td{vertical-align:middle;white-space:nowrap}
+.seq-table input:not([type]),.seq-table input[type=text]{min-width:120px}
+.seq-table select{min-width:118px}
+.seq-table .seq-head input.po-num{width:44px;min-width:44px;margin-left:4px;font-weight:600}
+.seq-table .seq-indent input{min-width:110px}
+.seq-table .seq-head td{background:var(--surface);font-weight:600}
+.seq-table .seq-head td:first-child{cursor:pointer}
+.seq-table input[type=date]{min-width:128px}
+.seq-table .seq-indent{padding-left:28px}
+.seq-remaining-zero{color:#1f7a3a;font-weight:600}
+.seq-actions{display:flex;gap:8px;margin:10px 0 0}
+
+/* Counts */
+.cnt-diff-pos{color:#1f7a3a;font-weight:600}
+.cnt-diff-neg{color:var(--red);font-weight:600}
+
+/* 1:1 Odoo Inventory */
+.oi-chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:4px}
+.oi-chips button{padding:5px 10px;border:1px solid var(--line-dark);border-radius:999px;background:var(--g0);font:inherit;font-size:12.5px;cursor:pointer}
+.oi-chips button b{margin-left:4px;color:var(--muted);font-weight:600}
+.oi-chips button.active{border-color:var(--ink);background:var(--ink);color:var(--g0)}
+.oi-chips button.active b{color:var(--g200)}
+.oi-form{max-height:calc(100vh - 180px);overflow:auto}
+.oi-acts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.oi-fields{display:grid;gap:2px;margin:8px 0 14px}
+.oi-fields label{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:10px;padding:5px 0;border-bottom:1px solid var(--g150);font-size:13px}
+.oi-fields label>span{color:var(--muted)}
+.oi-fields input:not([type=checkbox]),.oi-fields select{width:100%;padding:5px 7px;border:1px solid transparent;border-radius:4px;background:transparent;font:inherit}
+.oi-fields input:hover,.oi-fields select:hover{border-color:var(--line-dark)}
+.oi-fields input:focus,.oi-fields select:focus{border-color:var(--ink);outline:0;background:var(--g0)}
+.oi-fields input[type=checkbox]{justify-self:start;accent-color:var(--red)}
+.oi-wizard{max-width:560px;padding:16px 20px}
+.oi-foot{margin-top:12px;color:var(--muted)}
+.oi-ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.oi-op{border:1px solid var(--line);border-radius:6px;background:var(--g0);overflow:hidden;transition:box-shadow .15s}
+.oi-op:hover{box-shadow:0 6px 18px #0001}
+.oi-op header{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--line)}
+.oi-op header strong{display:block;font-size:16px}
+.oi-op header small{color:var(--muted)}
+.oi-op header>span{padding:2px 7px;border-radius:4px;background:var(--surface);font-size:12px;font-weight:700}
+.oi-op-body{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px}
+.oi-op-body ul{margin:0;padding:0;list-style:none}
+.oi-op-body li button{display:flex;justify-content:space-between;gap:18px;min-width:110px;padding:3px 0;border:0;background:none;font:inherit;cursor:pointer}
+.oi-op-body li button:hover{color:var(--red)}
+.subnav2{flex-wrap:wrap;row-gap:4px}
+
+/* All Sticks home */
+.sx-wrap{display:grid;gap:12px;margin-bottom:14px}
+.sx-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.sx-tile{display:grid;gap:2px;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:6px;background:var(--g0);text-align:left;font:inherit;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.sx-tile:hover{transform:translateY(-1px);box-shadow:0 6px 16px #0001}
+.sx-tile span{color:var(--muted);font-size:12.5px}
+.sx-tile b{font-size:24px;line-height:1.1}
+.sx-tile small{color:var(--subtle)}
+.sx-tile.warn{border-left-color:#c98a00}.sx-tile.bad{border-left-color:var(--red)}.sx-tile.bad b{color:var(--red)}
+.sx-row{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+.sx-jobs,.sx-ops{border:1px solid var(--line);border-radius:6px;background:var(--g0);padding:10px 14px}
+.sx-jobs header,.sx-ops header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.sx-jobs header small,.sx-ops header small{color:var(--muted)}
+.sx-jobs>div{display:grid;gap:2px;max-height:190px;overflow:auto}
+.sx-jobs button{display:grid;grid-template-columns:minmax(150px,42%) 1fr 48px;align-items:center;gap:10px;padding:4px 2px;border:0;background:none;font:inherit;cursor:pointer;text-align:left}
+.sx-jobs button span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.sx-jobs button:hover span{color:var(--red)}
+.sx-jobs i{display:block;height:8px;border-radius:4px;background:var(--ink);max-width:100%}
+.sx-jobs b{text-align:right}
+.sx-ops button{display:flex;align-items:center;gap:8px;width:100%;padding:7px 2px;border:0;border-bottom:1px solid var(--g150);background:none;font:inherit;cursor:pointer;text-align:left}
+.sx-ops button span{flex:1}.sx-ops button:hover{color:var(--red)}
+@media (max-width:1100px){.sx-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.sx-row{grid-template-columns:1fr}}
+
+/* Odoo-style grouped list */
+.oi-group td{background:var(--g100);border-bottom:1px solid var(--line)}
+.oi-group:hover td{background:var(--g150)}
+.oi-sum,.oi-num{text-align:right;font-variant-numeric:tabular-nums}
+.oi-group .oi-sum{font-weight:600}
+.oi-search{display:flex;align-items:center;gap:6px;flex:1 1 360px;max-width:560px;min-height:36px;padding:4px 8px;border:1px solid var(--line-dark);border-radius:5px;background:var(--g0)}
+.oi-search input{flex:1;min-width:80px;border:0;outline:0;font:inherit}
+.oi-facet{display:inline-flex;align-items:center;gap:6px;padding:3px 4px 3px 0;border-radius:4px;background:var(--surface);font-size:12.5px;white-space:nowrap}
+.oi-facet b{padding:2px 6px;border-radius:4px 0 0 4px;background:var(--ink);color:var(--g0)}
+.oi-facet button{border:0;background:none;cursor:pointer;font-size:15px;line-height:1;color:var(--muted)}
+.oi-facet button:hover{color:var(--red)}
+.oi-pager{display:flex;align-items:center;gap:6px}
+
+/* stick lists, laid out like Odoo's All Sticks */
+html .page.oi-plain{max-width:none;padding:0 0 24px}
+.oi-plain .mo-filters{display:flex;flex-wrap:nowrap;align-items:center;gap:10px;margin:0;padding:8px 14px;border:0;border-radius:0;background:var(--g0);box-shadow:none}
+html .oi-plain .mo-filters h1{margin:0 10px 0 0;font-size:16px;font-weight:500;white-space:nowrap}
+.oi-plain .mo-filters .prod-field>span{display:none}
+.oi-plain .mo-filters .oi-search input{height:26px;padding:0;border:0;box-shadow:none}
+.oi-plain .oi-chips{flex-wrap:nowrap;padding:0}
+html .oi-plain .table-panel{border-width:1px 0 0;border-radius:0;box-shadow:none}
+html .oi-plain .table-panel th{height:36px;padding:0 8px;border-right:1px solid var(--line);background:var(--g50);color:var(--g900);font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;white-space:nowrap}
+html .oi-plain .table-panel thead tr>*{border-bottom:2px solid var(--ink)}
+html .oi-plain .table-panel th:last-of-type{padding-right:96px}
+html .oi-plain .table-panel td{height:32px;padding:0 8px;font-size:13px}
+.oi-plain .oi-group td{background:var(--g0)}
+.oi-plain .oi-group:hover td{background:var(--g100)}
+.oi-plain .oi-group .oi-sum{font-weight:400}
+.oi-feet{display:block;text-align:right;font-variant-numeric:tabular-nums}
+.oi-plain .te-btn{top:6px}
+.oi-plain .sx-wrap{margin:24px 14px 0}
+.oi-plain .mo-filters .oi-search{flex:0 1 600px;margin-left:auto}
+.oi-plain table{min-width:1320px;table-layout:fixed}
+.oi-plain th.po-check{width:34px}
+.oi-plain td,.oi-plain th{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+html .oi-plain .table-panel th:last-of-type{width:170px}
+.oi-plain .mo-filters>.spacer{display:none}
+.oi-plain .mo-filters>.prod-field{margin-right:auto}
+html .oi-plain .table-panel table{min-width:1370px}
+.oi-plain th:nth-child(2){width:92px}
+.oi-plain th:nth-child(3){width:70px}
+.oi-plain th:nth-child(4){width:50px}
+.oi-plain th:nth-child(5){width:108px}
+.oi-plain th:nth-child(7){width:94px}
+.oi-plain th:nth-child(8){width:210px}
+.oi-plain th:nth-child(9){width:98px}
+.oi-plain th:nth-child(10){width:176px}
+.oi-plain th:nth-child(11),.oi-plain th:nth-child(12){width:102px}
+.oi-plain th:nth-child(13){width:76px}
+html .oi-plain .table-panel table{min-width:1640px}
+.oi-plain .table-wrap{overflow-x:auto}
+.oi-plain th:nth-child(8){width:250px}
+.oi-plain th:nth-child(10){width:215px}
+.oi-plain th:nth-child(14):not(:last-child){width:80px}
+
+/* Trucks drawn from the order: the trailer holds what is still coming and empties as pieces are received. */
+.po-truck{display:block;width:132px;height:52px;overflow:visible}
+.pt-trailer{fill:var(--g0);stroke:var(--g950);stroke-width:2}
+.pt-load{fill:#bfc3c4;stroke:#8c9193;stroke-width:.5;transform-box:fill-box;transform-origin:left center;animation:pt-in .5s cubic-bezier(.16,1,.3,1) both}
+.pt-cab{fill:var(--g950)}.po-truck.late .pt-cab{fill:var(--red)}
+.pt-glass{fill:#dfe8ea}
+.pt-road{stroke:var(--g300);stroke-width:1.5;stroke-dasharray:6 5}
+.pt-wheels circle{fill:var(--g950);stroke:var(--g0);stroke-width:1.5}
+.po-truck.roll .pt-road{animation:pt-road 1.1s linear infinite}
+.po-truck.roll .pt-wheels{animation:pt-bump 1.1s ease-in-out infinite}
+@keyframes pt-in{from{transform:scaleX(0);opacity:0}}
+@keyframes pt-road{to{stroke-dashoffset:-11}}
+@keyframes pt-bump{50%{transform:translateY(-.6px)}}
+.po-road{display:flex;gap:10px;overflow-x:auto;margin:0 0 14px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--g0)}
+.po-rig{flex:0 0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:transparent;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.po-rig:hover,.po-rig.on{background:var(--g100);border-color:var(--g300)}
+.po-rig strong{margin-top:6px;font-size:13px;color:var(--g950)}
+.po-rig small{font-size:12px;color:var(--g700);font-variant-numeric:tabular-nums}
+tr.po-hot td{background:var(--g100)}
+.po-head-art{display:flex;align-items:center;gap:18px}
+.po-head-truck{display:flex;flex-direction:column;align-items:center;gap:2px}
+.po-head-truck small{font-size:12px;color:var(--g700)}
+@media (prefers-reduced-motion:reduce){.pt-load,.po-truck.roll .pt-road,.po-truck.roll .pt-wheels{animation:none}}

@@ -1,0 +1,9 @@
+/* The portal-wide "Saved / Undo" pill, bottom left so it never covers toasts on the right. */
+.undo-pill{position:fixed;z-index:125;left:226px;bottom:18px;display:flex;align-items:center;gap:10px;padding:7px 8px 7px 13px;border:1px solid var(--g800);border-radius:18px;background:var(--g900);color:var(--g0);box-shadow:0 8px 24px #0003;font-size:12px;animation:undo-in .2s ease-out}
+.undo-pill.done{padding:7px 13px}
+.undo-pill button{padding:3px 10px;border:1px solid #ffffff40;border-radius:12px;background:transparent;color:var(--g0);font-size:12px;font-weight:700;cursor:pointer}
+.undo-pill button:hover{background:#ffffff1a}
+.undo-pill kbd{padding:1px 5px;border:1px solid #ffffff30;border-radius:3px;color:var(--g400);font:10px system-ui}
+@keyframes undo-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (max-width:900px){.undo-pill{left:12px}}
+@media (prefers-reduced-motion:reduce){.undo-pill{animation:none}}

@@ -1,0 +1,25 @@
+/* Hover previews: dotted underline on the target, a small card on hover or focus. */
+.peek-target{cursor:default;text-decoration:underline dotted var(--g400);text-underline-offset:3px;transition:text-decoration-color .15s}
+.peek-target:hover,.peek-target:focus-visible{text-decoration-color:var(--g900);outline:0}
+/* GlobalPeek marks what it found under the mouse so it reads as previewable. */
+[data-peek]{text-decoration:underline dotted var(--g400);text-underline-offset:3px}
+[data-peek]:hover{text-decoration-color:var(--g900)}
+.peek-card{position:fixed;z-index:140;overflow:hidden;border:1px solid var(--line,var(--g200));border-radius:7px;background:var(--g0);box-shadow:0 14px 40px #00000026;color:var(--g900);font-size:12.5px;animation:peek-in .14s ease-out;text-align:left;white-space:normal;font-weight:400}
+@keyframes peek-in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+.peek-head{display:flex;flex-direction:column;padding:11px 15px;border-bottom:1px solid var(--line,var(--g200))}
+.peek-head strong{font-size:13.5px;line-height:1.3}
+.peek-head small{color:var(--g700);font-size:12px}
+.peek-split{flex-direction:row;align-items:flex-start;justify-content:space-between;gap:10px}
+.peek-split>div{display:flex;flex-direction:column;min-width:0}
+.peek-person{flex-direction:row;align-items:center;gap:11px}
+.peek-person>div{display:flex;flex-direction:column;min-width:0}
+.peek-body{display:grid;gap:5px;padding:11px 15px}
+.peek-row{display:flex;justify-content:space-between;gap:12px}
+.peek-row>span:first-child{color:var(--g700)}
+.peek-row>span:last-child{min-width:0;overflow:hidden;text-align:right;white-space:nowrap;text-overflow:ellipsis}
+.peek-red{color:var(--red,#c8252c);font-weight:600}
+.peek-foot{display:flex;gap:4px;padding:5px 8px;border-top:1px solid var(--line,var(--g200))}
+.peek-foot button{height:28px;padding:0 9px;border:0;border-radius:5px;background:none;color:var(--g700);font-size:12px;cursor:pointer}
+.peek-foot button.strong{color:var(--g900);font-weight:600}
+.peek-foot button:hover{background:var(--g100);color:var(--g900)}
+@media (prefers-reduced-motion:reduce){.peek-card{animation:none}}

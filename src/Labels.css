@@ -1,0 +1,24 @@
+.lb-back{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:#17171766}
+.lb{width:min(620px,94vw);max-height:92vh;overflow:auto;padding:20px 22px;border-radius:8px;background:var(--g0);box-shadow:0 12px 40px #0003;font-size:14px}
+.lb header h2{margin:0;font-size:18px}
+.lb header p{margin:4px 0 14px;color:var(--g700);font-size:13px}
+.lb-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
+.lb label{display:grid;gap:4px;font-size:12px;font-weight:600;color:var(--g800)}
+.lb input[type=text],.lb input:not([type]),.lb input[type=number],.lb textarea{padding:7px 9px;border:1px solid var(--g300);border-radius:5px;font:inherit;font-size:14px;font-weight:400;color:var(--g950)}
+.lb fieldset{grid-column:1/-1;display:flex;gap:8px;margin:0;padding:0;border:0}
+.lb legend{margin-bottom:4px;font-size:12px;font-weight:600;color:var(--g800)}
+.lb fieldset label{display:flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid var(--g300);border-radius:5px;font-size:14px;font-weight:500;cursor:pointer}
+.lb fieldset label.on{border-color:var(--g950)}
+.lb fieldset input{position:absolute;opacity:0}
+.lb fieldset i{width:18px;height:10px;border:1px solid var(--g400);border-radius:2px}
+.lb-list{margin-top:12px}
+.lb-list textarea{font-family:ui-monospace,Consolas,monospace;font-size:13px;resize:vertical}
+.lb-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.lb-preview span{display:flex;align-items:center;justify-content:center;height:46px;padding:0 6px;border:1px dashed #ccc;border-radius:3px;font:700 13px Arial,sans-serif;text-align:center;overflow:hidden}
+.lb-preview b{padding:2px 4px}
+.lb-preview small{grid-column:1/-1;color:var(--g700)}
+.lb footer{display:flex;align-items:center;gap:8px;margin-top:16px}
+.lb footer span{flex:1;color:var(--g700)}
+.lb footer button{min-height:36px;padding:0 14px;border:1px solid var(--g300);border-radius:5px;background:var(--g0);font:inherit;font-weight:600;cursor:pointer}
+.lb footer .primary{border-color:var(--g900);background:var(--g900);color:var(--g0)}
+.lb footer .primary:disabled{opacity:.5;cursor:default}

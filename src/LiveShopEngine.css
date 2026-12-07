@@ -1,0 +1,38 @@
+/* Live shop demo: app-bar switch, update toast and the Home feed. */
+.ls-pill-wrap{position:relative}
+.ls-pill{display:flex;align-items:center;gap:8px;height:30px;margin-right:2px;padding:0 10px;border:0;border-radius:5px;background:transparent;color:#ffffff99;font-size:12px;font-weight:600;cursor:pointer}
+.ls-pill:hover{background:#ffffff12}
+.ls-pill.on{background:#ffffff12;color:var(--g0)}
+.ls-dot{position:relative;display:inline-flex;width:8px;height:8px}
+.ls-dot b{position:relative;display:inline-flex;width:8px;height:8px;border-radius:50%;background:#4c935a}
+.ls-pill:not(.on) .ls-dot b,.ls-dot.off b{background:#ffffff4d}
+.ls-feed .ls-dot.off b{background:#c9c9c5}
+.ls-dot i{position:absolute;inset:0;border-radius:50%;background:#4c935a;opacity:.7;animation:ls-ping 1.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ls-ping{75%,100%{transform:scale(2.2);opacity:0}}
+.ls-pop{position:absolute;top:38px;right:0;z-index:60;width:290px;padding:16px;border:1px solid var(--line);border-radius:7px;background:var(--g0);box-shadow:0 14px 40px #0003;color:var(--g900)}
+.ls-pop label{display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+.ls-pop strong{display:block;font-size:13.5px}
+.ls-pop small{display:block;margin-top:2px;color:#888;font-size:12px;line-height:1.4}
+.ls-pop input{width:16px;height:16px;margin-top:2px;accent-color:var(--red)}
+.ls-pop>button{width:100%;height:32px;margin-top:14px;border:1px solid var(--g300);border-radius:5px;background:var(--g0);font-size:12px;font-weight:600;cursor:pointer}
+.ls-pop>button:hover{background:var(--g100)}
+.ls-toast{position:fixed;z-index:121;right:20px;bottom:72px;display:flex;align-items:center;gap:14px;max-width:420px;padding:11px 14px;border:1px solid var(--g800);border-radius:6px;background:var(--g900);color:var(--g0);box-shadow:0 10px 30px #0003;font-size:12px;animation:ls-in .25s ease-out}
+.ls-toast strong{display:block}
+.ls-toast small{display:block;margin-top:2px;color:var(--g400)}
+.ls-toast button{flex:0 0 auto;padding:5px 10px;border:1px solid #ffffff40;border-radius:4px;background:transparent;color:var(--g0);font-size:12px;font-weight:600;cursor:pointer}
+.ls-toast button:hover{background:#ffffff1a}
+@keyframes ls-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ls-feed .panel-head h2{display:flex;align-items:center;gap:9px}
+.ls-feed ul{margin:0;padding:0;list-style:none}
+.ls-feed li{display:flex;align-items:center;gap:10px;padding:9px 17px;border-top:1px solid var(--line);font-size:12.5px}
+.ls-feed li small{flex:0 0 auto;color:var(--g700);font-size:12px}
+.ls-text{flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ls-kind{width:6px;height:6px;flex:0 0 auto;border-radius:50%;background:#4c935a}
+.ls-kind.qc{background:#7a5bbd}.ls-kind.inventory{background:#3d6fb3}
+.ls-empty{margin:0;padding:16px 17px;color:var(--g700);font-size:12.5px}
+.ls-feed-in{animation:ls-feed-in .6s ease-out}
+@keyframes ls-feed-in{from{opacity:0;transform:translateY(-6px);background:#4c935a1a}to{opacity:1;transform:none;background:transparent}}
+@media (prefers-reduced-motion:reduce){.ls-dot i,.ls-toast,.ls-feed-in{animation:none}}
+/* Home banner skyline */
+.hero .home-skyline{position:absolute;left:0;right:0;bottom:0;height:230px;pointer-events:none}
+.home-body>.ls-feed{margin-top:22px}

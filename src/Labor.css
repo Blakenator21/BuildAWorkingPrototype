@@ -1,0 +1,45 @@
+.labor-link{border:0;background:transparent;padding:2px 4px;font:inherit;color:inherit;text-decoration:underline;text-decoration-color:var(--g400);text-underline-offset:3px;cursor:pointer;font-variant-numeric:tabular-nums}
+.labor-link:hover{color:#c8252c;text-decoration-color:#c8252c}
+.labor-back{position:fixed;inset:0;z-index:1200;background:rgba(0,0,0,.35);display:grid;place-items:center;padding:20px}
+.labor-box{width:min(820px,100%);max-height:84vh;background:var(--g0);border-radius:8px;display:flex;flex-direction:column;overflow:hidden}
+.labor-box header{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 18px;border-bottom:1px solid var(--g200)}
+.labor-box header small{display:block;margin-top:3px;color:var(--g700);font-size:12px}
+.labor-box header input{width:210px;min-height:36px;padding:6px 10px;border:1px solid var(--g300);border-radius:5px;font:inherit}
+.labor-scroll{overflow:auto;flex:1}
+.labor-scroll table{width:100%;border-collapse:collapse;font-size:13px}
+.labor-scroll th{position:sticky;top:0;background:var(--g50);text-align:left}
+.labor-scroll th,.labor-scroll td{padding:8px 18px;border-bottom:1px solid var(--g150)}
+.labor-scroll .px-right{text-align:right;font-variant-numeric:tabular-nums}
+.labor-start td{background:var(--g50);color:#555}
+.labor-box footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 18px;border-top:1px solid var(--g200)}
+.seq-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:44px;padding:6px 10px;margin-bottom:8px;border:1px solid var(--g200);border-radius:6px;background:var(--g0);font-size:13px}
+.seq-bar select,.seq-bar input{min-height:34px;padding:4px 8px;border:1px solid var(--g300);border-radius:4px;font:inherit}
+.seq-bar .spacer{flex:1}
+.seq-table tr.seq-picked td{background:#fdf3f3}
+.seq-table input.seq-over{border-color:#c8252c;color:#c8252c;font-weight:700}
+.seq-table td input.seq-check{width:15px;min-width:15px;height:15px;min-height:0;padding:0;margin:0 7px 0 0;vertical-align:middle}
+.seq-table td:first-child{white-space:nowrap}
+.seq-table td.seq-indent input:not(.seq-check){width:calc(100% - 26px)}
+.seq-mos{display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.seq-mos button{border:0;background:transparent;padding:0;font-size:12px;text-decoration:underline;cursor:pointer}
+.seq-mos button:hover{color:#c8252c}
+.fs-wrap{max-height:62vh;overflow:auto}
+.fs th{position:sticky;top:0;z-index:2;background:var(--g100);white-space:nowrap}
+.fs td{padding:1px 4px;white-space:nowrap}
+.fs-in{width:100%;min-width:58px;height:32px;padding:4px 6px;border:1px solid transparent;border-radius:4px;background:transparent;font:inherit}
+.fs-in:hover,.fs-in:focus{border-color:var(--g400);background:var(--g0)}
+.fs-in[type=date]{min-width:128px}
+.fs-name .fs-in{min-width:130px;font-weight:600}
+.fs-note .fs-in{min-width:200px}
+.fs-state{padding:0 8px!important}
+.fs-find{height:36px;padding:4px 10px;border:1px solid #ccc;border-radius:5px;font:inherit}
+.fs-files{margin:10px 0;font-size:13px}
+.fs-files span{margin:6px 16px 0 0;display:inline-block}
+@media(pointer:coarse){.fs-in{height:44px}}
+.pr-tab .pr-table:has(>.te-btn){padding-top:38px}
+.fs-wrap>.te-export{display:none}
+.ms{padding:4px 0 16px}
+.ms-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:16px 0 8px}
+.ms-head h3{margin:0;font-size:14px}
+.ms p{color:var(--g700)}
+.ms .ms-warn{color:#c8252c;font-weight:600}
